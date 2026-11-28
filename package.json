@@ -1,0 +1,23 @@
+{
+  "name": "geoledger-telegraph",
+  "version": "1.0.0",
+  "description": "GeoLedger — Priced-Per-Fact Conflict & Geopolitical Risk Brief Engine powered by Telegraph Protocol (Season II Mission 05: Conflict Intelligence)",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "geoledger": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "probe": "node src/cli.js probe",
+    "demo:offline": "node src/cli.js presets --mode fixture",
+    "test": "node --test test/geoledger.test.js"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
