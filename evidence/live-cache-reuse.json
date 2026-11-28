@@ -1,0 +1,971 @@
+{
+  "schemaVersion": "geoledger-brief-v1",
+  "mission": "Telegraph Season II · Mission 05 (Conflict Intelligence)",
+  "briefId": "GL-20261128-2C72C4",
+  "title": "Correlated Corridor Brief (Shared-Fact Cache Reuse)",
+  "corridor": "Eastern Mediterranean -> Suez Spillover Brief",
+  "generatedAt": "2026-11-28T02:38:39.800Z",
+  "mode": "live",
+  "assessment": {
+    "posture": "BASELINE_VERIFIED",
+    "escalationScore": 24,
+    "recommendedAction": "Baseline observations corroborated with zero discrepancies. Keep forecasts isolated from verified risk triggers.",
+    "evidenceCompletenessPct": 100,
+    "counts": {
+      "totalObservations": 2,
+      "verifiedObservations": 2,
+      "corroborated": 2,
+      "confirmedEscalations": 0,
+      "discrepancies": 0,
+      "refuted": 0,
+      "disputed": 0,
+      "unverified": 0,
+      "partialMissingFields": 0,
+      "quarantinedForecasts": 1
+    },
+    "contradictions": []
+  },
+  "paymentSummary": {
+    "rail": "escrow",
+    "budgetCapUsd": 0.03,
+    "totalCostUsd": 0.01,
+    "remainingBriefBudgetUsd": 0.02,
+    "sessionSpentTotalUsd": 0.01,
+    "paidCalls": 1,
+    "cacheHits": 1,
+    "cacheSavingsUsd": 0.01,
+    "forecastSpendUsd": 0,
+    "receiptHashes": [
+      "0x25ec6ede43ba80ee09b835dd3531ba8bfa81718150654b1783eebe2ebfbe6dd4",
+      "0xeb34687b26c1f9cd03f49ac5f6a0250cea55b41ddd60b27bbb56aa7d88c8fe03"
+    ]
+  },
+  "observations": [
+    {
+      "id": "obs-suez-weather-reused",
+      "kind": "OBSERVATION",
+      "text": "Reuse current observed air temperature baseline for Suez, Egypt across correlated Mediterranean brief.",
+      "sourceTag": "shared-fact-corridor",
+      "intent": "WEATHER_CHECK_TEMPERATURE",
+      "params": null,
+      "query": "What is the current observed air temperature in Suez, Egypt?",
+      "reportedValue": null,
+      "reportedUnit": null,
+      "reportedTolerance": null,
+      "execution": {
+        "status": "VERIFIED_CACHED",
+        "source": "LIVE_TELEGRAPH_ESCROW",
+        "paid": true,
+        "cacheHit": true,
+        "costUsd": 0,
+        "latencyMs": 14304,
+        "minerId": "78214",
+        "minerName": "SkyWire Observed Air Temperature",
+        "responseBody": {
+          "miner_id": "78214",
+          "miner_name": "SkyWire Observed Air Temperature",
+          "endpoint": "/weather-observed",
+          "result": {
+            "temperature_c": 14.6
+          },
+          "result_shape": "intent",
+          "format_version": 1,
+          "field_status": {
+            "temperature_c": "ok"
+          },
+          "input": {
+            "location": "Suez, Egypt"
+          },
+          "input_schema_version": 3,
+          "cost_usd": 0.01,
+          "duration_ms": 766,
+          "timestamp": "2026-11-28T02:37:46.345020236Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: The user is asking for the current observed air temperature in Suez, Egypt. The SkyWire Observed Air Temperature miner has an endpoint `/weather-observed` that serves the `WEATHER_CHECK_TEMPERATURE` intent. The `location` parameter is required for this endpoint, and the user has provided \"Suez, Egypt\" as the location.",
+          "intent": "WEATHER_CHECK_TEMPERATURE",
+          "intent_version": 1,
+          "signal_hash": "0xb43f5d28e30dc2aff067d1b63269746685334bfba5637809f0e4b5b59f8aa30f",
+          "payments": [
+            {
+              "miner": "zk-airtemp",
+              "intent": "WEATHER_CHECK_TEMPERATURE",
+              "amount_uusdc": 10000,
+              "receipt_hash": "0x25ec6ede43ba80ee09b835dd3531ba8bfa81718150654b1783eebe2ebfbe6dd4"
+            }
+          ],
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "zk-airtemp",
+              "intent": "WEATHER_CHECK_TEMPERATURE"
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:37:46.291Z",
+                "name": "as_of",
+                "path": "$.as_of",
+                "type": "date",
+                "value": "2026-11-28T02:37:46.291Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Data from MET Norway, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Values converted from SI units and summarised by SkyWire. Place coordinates from Wikidata, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).",
+                "name": "attribution",
+                "path": "$.attribution",
+                "type": "string",
+                "value": "Data from MET Norway, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Values converted from SI units and summarised by SkyWire. Place coordinates from Wikidata, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "100",
+                "name": "cloud_cover_percent",
+                "path": "$.cloud_cover_percent",
+                "type": "integer",
+                "value": 100
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "foggy",
+                "name": "condition",
+                "path": "$.condition",
+                "type": "string",
+                "value": "foggy"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://www.wikidata.org/wiki/Q899",
+                "name": "coordinate_source",
+                "path": "$.coordinate_source",
+                "type": "url",
+                "value": "https://www.wikidata.org/wiki/Q899"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Egypt",
+                "name": "country",
+                "path": "$.country",
+                "type": "string",
+                "value": "Egypt"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "WEATHER_CHECK_TEMPERATURE",
+                "name": "intent",
+                "path": "$.intent",
+                "type": "string",
+                "value": "WEATHER_CHECK_TEMPERATURE"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "30.705",
+                "name": "latitude",
+                "path": "$.latitude",
+                "type": "number",
+                "value": 30.705
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Suez Canal",
+                "name": "location",
+                "path": "$.location",
+                "type": "string",
+                "value": "Suez Canal"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "32.3442",
+                "name": "longitude",
+                "path": "$.longitude",
+                "type": "number",
+                "value": 32.3442
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "point_model_estimate",
+                "name": "measurement_kind",
+                "path": "$.measurement_kind",
+                "type": "string",
+                "value": "point_model_estimate"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "available",
+                "name": "compact_status",
+                "path": "$.model_access.compact_status",
+                "type": "string",
+                "value": "available"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=30.705&lon=32.3442",
+                "name": "compact_url",
+                "path": "$.model_access.compact_url",
+                "type": "url",
+                "value": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=30.705&lon=32.3442"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "not_attempted",
+                "name": "complete_status",
+                "path": "$.model_access.complete_status",
+                "type": "string",
+                "value": "not_attempted"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=30.705&lon=32.3442",
+                "name": "complete_url",
+                "path": "$.model_access.complete_url",
+                "type": "url",
+                "value": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=30.705&lon=32.3442"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "compact_then_complete",
+                "name": "retrieval_order",
+                "path": "$.model_access.retrieval_order",
+                "type": "string",
+                "value": "compact_then_complete"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=30.705&lon=32.3442",
+                "name": "model_source_url",
+                "path": "$.model_source_url",
+                "type": "url",
+                "value": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=30.705&lon=32.3442"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "14.6",
+                "name": "model_temperature_c",
+                "path": "$.model_temperature_c",
+                "type": "number",
+                "value": 14.6
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T01:17:36Z",
+                "name": "model_updated_at",
+                "path": "$.model_updated_at",
+                "type": "date",
+                "value": "2026-11-28T01:17:36Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:00:00Z",
+                "name": "model_valid_at",
+                "path": "$.model_valid_at",
+                "type": "date",
+                "value": "2026-11-28T02:00:00Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://aviationweather.gov/api/data/metar?ids=HEIS&format=json",
+                "name": "observation_primary_source_url",
+                "path": "$.observation_primary_source_url",
+                "type": "url",
+                "value": "https://aviationweather.gov/api/data/metar?ids=HEIS&format=json"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "no_fresh_nearby_station",
+                "name": "observation_primary_status",
+                "path": "$.observation_primary_status",
+                "type": "string",
+                "value": "no_fresh_nearby_station"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "no_fresh_nearby_station",
+                "name": "observation_snapshot_status",
+                "path": "$.observation_snapshot_status",
+                "type": "string",
+                "value": "no_fresh_nearby_station"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://aviationweather.gov/api/data/metar?ids=HEIS&format=json&hours=2",
+                "name": "observation_source_url",
+                "path": "$.observation_source_url",
+                "type": "url",
+                "value": "https://aviationweather.gov/api/data/metar?ids=HEIS&format=json&hours=2"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "no_fresh_nearby_station",
+                "name": "observation_status",
+                "path": "$.observation_status",
+                "type": "string",
+                "value": "no_fresh_nearby_station"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "100",
+                "name": "relative_humidity_percent",
+                "path": "$.relative_humidity_percent",
+                "type": "integer",
+                "value": 100
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Suez, Egypt",
+                "name": "requested_location",
+                "path": "$.requested_location",
+                "type": "string",
+                "value": "Suez, Egypt"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "observation_first",
+                "name": "requested_service",
+                "path": "$.requested_service",
+                "type": "string",
+                "value": "observation_first"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "MET Norway locationforecast",
+                "name": "source",
+                "path": "$.source",
+                "type": "string",
+                "value": "MET Norway locationforecast"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=30.705&lon=32.3442",
+                "name": "source_url",
+                "path": "$.source_url",
+                "type": "url",
+                "value": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=30.705&lon=32.3442"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://aviationweather.gov/data/cache/stations.cache.json.gz",
+                "name": "station_catalogue_source",
+                "path": "$.station_catalogue_source",
+                "type": "url",
+                "value": "https://aviationweather.gov/data/cache/stations.cache.json.gz"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "MET Norway's air-temperature forecast estimate for Suez Canal, Egypt is 14.6 degrees Celsius, valid at 2026-11-28T02:00:00Z. No recent station observation within 30 km was available for an independent check. Observation-first retrieval did ...",
+                "name": "summary",
+                "path": "$.summary",
+                "type": "string",
+                "value": "MET Norway's air-temperature forecast estimate for Suez Canal, Egypt is 14.6 degrees Celsius, valid at 2026-11-28T02:00:00Z. No recent station observation within 30 km was available for an independent check. Observation-first retrieval did not yield a fresh station report; the returned measurement_kind identifies the fallback."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "14.6",
+                "name": "temp_c",
+                "path": "$.temp_c",
+                "type": "number",
+                "value": 14.6
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "14.6",
+                "name": "temperature_c",
+                "path": "$.temperature_c",
+                "type": "number",
+                "value": 14.6
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:00:00Z",
+                "name": "valid_at",
+                "path": "$.valid_at",
+                "type": "date",
+                "value": "2026-11-28T02:00:00Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Q899",
+                "name": "wikidata_id",
+                "path": "$.wikidata_id",
+                "type": "string",
+                "value": "Q899"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "334.1",
+                "name": "wind_direction_deg",
+                "path": "$.wind_direction_deg",
+                "type": "number",
+                "value": 334.1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "3.6",
+                "name": "wind_speed_kmh",
+                "path": "$.wind_speed_kmh",
+                "type": "number",
+                "value": 3.6
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://creativecommons.org/licenses/by/4.0/",
+                "name": "url",
+                "path": "$.attribution",
+                "type": "url",
+                "value": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://creativecommons.org/publicdomain/zero/1.0/",
+                "name": "url",
+                "path": "$.attribution",
+                "type": "url",
+                "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+              }
+            ],
+            "raw_sha256": "adf4bcb39e036a91e9c64e8eb72399cd038a3937a426039872274b7dc55bfa66"
+          }
+        },
+        "payment": {
+          "protocol": "telegraph-escrow-epoch",
+          "rail": "escrow",
+          "receiptHash": "0x25ec6ede43ba80ee09b835dd3531ba8bfa81718150654b1783eebe2ebfbe6dd4",
+          "payer": "0xcb5be94b047cadbb50f1db54e5b7938be50d5e6a",
+          "miner": "5057",
+          "intent": "WEATHER_CHECK_TEMPERATURE",
+          "amountUnits": "10000",
+          "priceUsd": 0.01,
+          "epochId": 69,
+          "settlementMode": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795833468
+        },
+        "settlement": {
+          "header": null,
+          "onChain": null,
+          "txHash": null,
+          "receiptHash": "0x25ec6ede43ba80ee09b835dd3531ba8bfa81718150654b1783eebe2ebfbe6dd4",
+          "epochId": 69,
+          "explorerUrl": null
+        },
+        "cacheAgeSeconds": 42,
+        "originalCostUsd": 0.01
+      },
+      "evaluation": {
+        "assessment": "VERIFIED_MEASUREMENT",
+        "severity": "low",
+        "discrepancy": null,
+        "missingFields": [],
+        "summary": "Verified Telegraph observation: 14.6°C."
+      }
+    },
+    {
+      "id": "obs-us-macro-reused",
+      "kind": "OBSERVATION",
+      "text": "Reuse verified United States unemployment rate baseline across correlated sovereign brief.",
+      "sourceTag": "shared-fact-corridor",
+      "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+      "params": {
+        "country": "United States",
+        "indicator": "unemployment rate"
+      },
+      "query": "What is the latest official unemployment rate for the United States?",
+      "reportedValue": null,
+      "reportedUnit": null,
+      "reportedTolerance": null,
+      "execution": {
+        "status": "VERIFIED_LIVE",
+        "source": "LIVE_TELEGRAPH_ESCROW",
+        "paid": true,
+        "cacheHit": false,
+        "costUsd": 0.01,
+        "latencyMs": 8439,
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "responseBody": {
+          "miner_id": "4433",
+          "miner_name": "LiveCert — Sourced Answers for Agents",
+          "endpoint": "/macro",
+          "result": {
+            "rate_pct": 4.1
+          },
+          "result_shape": "intent",
+          "format_version": 5,
+          "field_status": {
+            "rate_pct": "ok"
+          },
+          "input": {
+            "indicator": "unemployment rate",
+            "country": "United States"
+          },
+          "input_schema_version": 5,
+          "cost_usd": 0.01,
+          "duration_ms": 324,
+          "timestamp": "2026-11-28T02:38:35.246849175Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: input schema v5 mapped in code to GET /macro",
+          "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+          "intent_version": 2,
+          "signal_hash": "0x36e4b4a26c6843f75214e1a45df90b8da70f7d7f06c373343d7a8e825132abf4",
+          "payments": [
+            {
+              "miner": "livecert",
+              "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+              "amount_uusdc": 10000,
+              "receipt_hash": "0xeb34687b26c1f9cd03f49ac5f6a0250cea55b41ddd60b27bbb56aa7d88c8fe03"
+            }
+          ],
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "livecert",
+              "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics).",
+                "name": "answer",
+                "path": "$.answer",
+                "type": "string",
+                "value": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics)."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:38:35.144Z",
+                "name": "checked_at",
+                "path": "$.checked_at",
+                "type": "date",
+                "value": "2026-11-28T02:38:35.144Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "0.95",
+                "name": "confidence",
+                "path": "$.confidence",
+                "type": "number",
+                "value": 0.95
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "monthly",
+                "name": "frequency",
+                "path": "$.indicators[0].frequency",
+                "type": "string",
+                "value": "monthly"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unemployment",
+                "name": "indicator",
+                "path": "$.indicators[0].indicator",
+                "type": "string",
+                "value": "unemployment"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-10",
+                "name": "period",
+                "path": "$.indicators[0].period",
+                "type": "string",
+                "value": "2026-10"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US",
+                "name": "region",
+                "path": "$.indicators[0].region",
+                "type": "string",
+                "value": "US"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "LNS14000000",
+                "name": "series",
+                "path": "$.indicators[0].series",
+                "type": "string",
+                "value": "LNS14000000"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US Bureau of Labor Statistics",
+                "name": "source",
+                "path": "$.indicators[0].source",
+                "type": "string",
+                "value": "US Bureau of Labor Statistics"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://data.bls.gov/timeseries/LNS14000000",
+                "name": "source_url",
+                "path": "$.indicators[0].source_url",
+                "type": "url",
+                "value": "https://data.bls.gov/timeseries/LNS14000000"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "%",
+                "name": "unit",
+                "path": "$.indicators[0].unit",
+                "type": "string",
+                "value": "%"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "4.1",
+                "name": "value",
+                "path": "$.indicators[0].value",
+                "type": "number",
+                "value": 4.1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unread",
+                "name": "endpoint_status",
+                "path": "$.licensing.endpoint_status",
+                "type": "string",
+                "value": "unread"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "/sources",
+                "name": "ledger",
+                "path": "$.licensing.ledger",
+                "type": "string",
+                "value": "/sources"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"European Central Bank data are available free of charge at https://www.ecb.europa.eu.\"]",
+                "name": "notices",
+                "path": "$.licensing.notices",
+                "type": "list",
+                "value": [
+                  "European Central Bank data are available free of charge at https://www.ecb.europa.eu."
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US Bureau of Labor Statistics",
+                "name": "source",
+                "path": "$.licensing.upstreams[0].source",
+                "type": "string",
+                "value": "US Bureau of Labor Statistics"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "licensed",
+                "name": "status",
+                "path": "$.licensing.upstreams[0].status",
+                "type": "string",
+                "value": "licensed"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "European Central Bank",
+                "name": "source",
+                "path": "$.licensing.upstreams[1].source",
+                "type": "string",
+                "value": "European Central Bank"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "conditional",
+                "name": "status",
+                "path": "$.licensing.upstreams[1].status",
+                "type": "string",
+                "value": "conditional"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Eurostat",
+                "name": "source",
+                "path": "$.licensing.upstreams[2].source",
+                "type": "string",
+                "value": "Eurostat"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unread",
+                "name": "status",
+                "path": "$.licensing.upstreams[2].status",
+                "type": "string",
+                "value": "unread"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Federal Reserve Bank of New York",
+                "name": "source",
+                "path": "$.licensing.upstreams[3].source",
+                "type": "string",
+                "value": "Federal Reserve Bank of New York"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unread",
+                "name": "status",
+                "path": "$.licensing.upstreams[3].status",
+                "type": "string",
+                "value": "unread"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "World Bank",
+                "name": "source",
+                "path": "$.licensing.upstreams[4].source",
+                "type": "string",
+                "value": "World Bank"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "conditional",
+                "name": "status",
+                "path": "$.licensing.upstreams[4].status",
+                "type": "string",
+                "value": "conditional"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "4.1",
+                "name": "rate_pct",
+                "path": "$.rate_pct",
+                "type": "number",
+                "value": 4.1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics).",
+                "name": "reason",
+                "path": "$.reason",
+                "type": "string",
+                "value": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics)."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:38:35.144Z",
+                "name": "answered_at",
+                "path": "$.receipt.answered_at",
+                "type": "date",
+                "value": "2026-11-28T02:38:35.144Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "miner-l3q8rjayi-wukong4.vercel.app",
+                "name": "deployment",
+                "path": "$.receipt.deployment",
+                "type": "string",
+                "value": "miner-l3q8rjayi-wukong4.vercel.app"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "true",
+                "name": "from_cache",
+                "path": "$.receipt.from_cache",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "6a64a860-1f08-4fc9-8263-1a1f43fb85f9",
+                "name": "id",
+                "path": "$.receipt.id",
+                "type": "string",
+                "value": "6a64a860-1f08-4fc9-8263-1a1f43fb85f9"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "GET",
+                "name": "method",
+                "path": "$.receipt.upstream[0].method",
+                "type": "string",
+                "value": "GET"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "67",
+                "name": "ms",
+                "path": "$.receipt.upstream[0].ms",
+                "type": "integer",
+                "value": 67
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:38:26.531Z",
+                "name": "started_at",
+                "path": "$.receipt.upstream[0].started_at",
+                "type": "date",
+                "value": "2026-11-28T02:38:26.531Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "200",
+                "name": "status",
+                "path": "$.receipt.upstream[0].status",
+                "type": "integer",
+                "value": 200
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000",
+                "name": "url",
+                "path": "$.receipt.upstream[0].url",
+                "type": "url",
+                "value": "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US",
+                "name": "region",
+                "path": "$.region",
+                "type": "string",
+                "value": "US"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "reported",
+                "name": "verdict",
+                "path": "$.verdict",
+                "type": "string",
+                "value": "reported"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://www.ecb.europa.eu.",
+                "name": "url",
+                "path": "$.licensing.notices",
+                "type": "url",
+                "value": "https://www.ecb.europa.eu"
+              }
+            ],
+            "raw_sha256": "42d4f85b11c8dfa5fa57f9b2afb053967115ea63e39175f750a58333bc524073"
+          }
+        },
+        "payment": {
+          "protocol": "telegraph-escrow-epoch",
+          "rail": "escrow",
+          "receiptHash": "0xeb34687b26c1f9cd03f49ac5f6a0250cea55b41ddd60b27bbb56aa7d88c8fe03",
+          "payer": "0xcb5be94b047cadbb50f1db54e5b7938be50d5e6a",
+          "miner": "6126",
+          "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+          "amountUnits": "10000",
+          "priceUsd": 0.01,
+          "epochId": 69,
+          "settlementMode": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795833519
+        },
+        "settlement": {
+          "header": null,
+          "onChain": null,
+          "txHash": null,
+          "receiptHash": "0xeb34687b26c1f9cd03f49ac5f6a0250cea55b41ddd60b27bbb56aa7d88c8fe03",
+          "epochId": 69,
+          "explorerUrl": null
+        }
+      },
+      "evaluation": {
+        "assessment": "VERIFIED_MEASUREMENT",
+        "severity": "low",
+        "discrepancy": null,
+        "missingFields": [],
+        "summary": "Verified Telegraph observation: 4.1%."
+      }
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "fc-reroute-delay",
+      "kind": "FORECAST",
+      "text": "Container transit times via Cape of Good Hope may add 12 days over the next quarter.",
+      "sourceTag": "shipping-forecast",
+      "quarantined": true,
+      "costUsd": 0,
+      "rationale": "Forward-looking projection or scenario separated from verified observations ($0.00 billed to Telegraph miners)."
+    }
+  ],
+  "digestSha256": "7d9c293eca907d4ea166db4019ee90ec18f25f5fab32c819f3d1cef1fd629b7a",
+  "markdown": "# GeoLedger Intelligence Brief — Correlated Corridor Brief (Shared-Fact Cache Reuse)\n\n- **Brief ID**: `GL-20261128-2C72C4`\n- **Corridor / Country**: Eastern Mediterranean -> Suez Spillover Brief\n- **Generated (UTC)**: 2026-11-28T02:38:39.800Z\n- **Execution Mode**: `live` (Payment Rail: `escrow`)\n- **Posture**: **BASELINE_VERIFIED** | **Escalation Score**: 24/100 | **Evidence Completeness**: 100%\n- **Priced Brief Accounting**: Actual Spend **$0.0100 USDC** | Cache Savings **$0.0100 USDC** (1 reused fact(s)) | Budget Cap **$0.0300 USDC**\n- **SHA-256 Digest**: `7d9c293eca907d4ea166db4019ee90ec18f25f5fab32c819f3d1cef1fd629b7a`\n\n> **Recommended Action**: Baseline observations corroborated with zero discrepancies. Keep forecasts isolated from verified risk triggers.\n\n## Verified Observations (Priced Per Fact via Telegraph)\n\n| ID | Intent | Status | Assessment | Miner | Cost (USDC) | Receipt / Cache |\n| --- | --- | --- | --- | --- | --- | --- |\n| obs-suez-weather-reused | `WEATHER_CHECK_TEMPERATURE` | `VERIFIED_CACHED` | **VERIFIED_MEASUREMENT** | SkyWire Observed Air Temperature | $0.0000 | CACHE HIT (42s old, saved $0.0100) |\n| obs-us-macro-reused | `MACRO_ECONOMIC_INDICATOR_GENERAL` | `VERIFIED_LIVE` | **VERIFIED_MEASUREMENT** | LiveCert — Sourced Answers for Agents | $0.0100 | `0xeb34687b26c1...` |\n\n### obs-suez-weather-reused: Reuse current observed air temperature baseline for Suez, Egypt across correlated Mediterranean brief.\n- **Summary**: Verified Telegraph observation: 14.6°C.\n\n### obs-us-macro-reused: Reuse verified United States unemployment rate baseline across correlated sovereign brief.\n- **Summary**: Verified Telegraph observation: 4.1%.\n\n## Quarantined Forecasts & Speculation ($0.00 Spent — Isolated From Verified Facts)\n\n- **[FORECAST · $0.00]** Container transit times via Cape of Good Hope may add 12 days over the next quarter. — _Forward-looking projection or scenario separated from verified observations ($0.00 billed to Telegraph miners)._\n"
+}

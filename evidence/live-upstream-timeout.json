@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "geoledger-brief-v1",
+  "mission": "Telegraph Season II · Mission 05 (Conflict Intelligence)",
+  "briefId": "GL-20261128-50A48C",
+  "title": "Red Sea Shipping News Wire & Missing-Field Honesty Audit",
+  "corridor": "Bab el-Mandeb / Red Sea Commercial Transit",
+  "generatedAt": "2026-11-28T02:39:34.973Z",
+  "mode": "live",
+  "assessment": {
+    "posture": "INSUFFICIENT_EVIDENCE",
+    "escalationScore": null,
+    "recommendedAction": "Hold decision: zero observations were verified due to budget guard, probe-only mode, or upstream timeout ($0.00 wasted on unverified calls).",
+    "evidenceCompletenessPct": 0,
+    "counts": {
+      "totalObservations": 1,
+      "verifiedObservations": 0,
+      "corroborated": 0,
+      "confirmedEscalations": 0,
+      "discrepancies": 0,
+      "refuted": 0,
+      "disputed": 0,
+      "unverified": 1,
+      "partialMissingFields": 0,
+      "quarantinedForecasts": 1
+    },
+    "contradictions": []
+  },
+  "paymentSummary": {
+    "rail": "escrow",
+    "budgetCapUsd": 0.03,
+    "totalCostUsd": 0,
+    "remainingBriefBudgetUsd": 0.03,
+    "sessionSpentTotalUsd": 0,
+    "paidCalls": 0,
+    "cacheHits": 0,
+    "cacheSavingsUsd": 0,
+    "forecastSpendUsd": 0,
+    "receiptHashes": []
+  },
+  "observations": [
+    {
+      "id": "obs-redsea-news",
+      "kind": "OBSERVATION",
+      "text": "Retrieve latest verified news reports on Red Sea commercial shipping disruptions and rerouting.",
+      "sourceTag": "osint-news-wire",
+      "intent": "NEWS_SEARCH_GENERAL",
+      "params": null,
+      "query": "Red Sea commercial shipping disruptions and Suez Canal rerouting",
+      "reportedValue": null,
+      "reportedUnit": null,
+      "reportedTolerance": null,
+      "execution": {
+        "status": "UPSTREAM_TIMEOUT",
+        "source": "LIVE_TELEGRAPH_ERROR",
+        "paid": false,
+        "cacheHit": false,
+        "costUsd": 0,
+        "latencyMs": 0,
+        "minerId": null,
+        "minerName": null,
+        "error": "Telegraph request timed out after 42000ms",
+        "errorCode": "UPSTREAM_TIMEOUT",
+        "responseBody": null,
+        "payment": null,
+        "settlement": null
+      },
+      "evaluation": {
+        "assessment": "UNVERIFIED_UPSTREAM_GAP",
+        "severity": "warning",
+        "discrepancy": null,
+        "missingFields": [],
+        "summary": "Telegraph request timed out after 42000ms"
+      }
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "fc-freight-rates",
+      "kind": "FORECAST",
+      "text": "Spot container freight rates to Rotterdam could increase 40% if Red Sea diversions persist.",
+      "sourceTag": "freight-forecast",
+      "quarantined": true,
+      "costUsd": 0,
+      "rationale": "Forward-looking projection or scenario separated from verified observations ($0.00 billed to Telegraph miners)."
+    }
+  ],
+  "digestSha256": "a92177528790906fb6b654e06e53aaafa03beb8a4e7ef3c11f42d9a58dd61bd9",
+  "markdown": "# GeoLedger Intelligence Brief — Red Sea Shipping News Wire & Missing-Field Honesty Audit\n\n- **Brief ID**: `GL-20261128-50A48C`\n- **Corridor / Country**: Bab el-Mandeb / Red Sea Commercial Transit\n- **Generated (UTC)**: 2026-11-28T02:39:34.973Z\n- **Execution Mode**: `live` (Payment Rail: `escrow`)\n- **Posture**: **INSUFFICIENT_EVIDENCE** | **Escalation Score**: WITHHELD (transparent uncertainty) | **Evidence Completeness**: 0%\n- **Priced Brief Accounting**: Actual Spend **$0.0000 USDC** | Cache Savings **$0.0000 USDC** (0 reused fact(s)) | Budget Cap **$0.0300 USDC**\n- **SHA-256 Digest**: `a92177528790906fb6b654e06e53aaafa03beb8a4e7ef3c11f42d9a58dd61bd9`\n\n> **Recommended Action**: Hold decision: zero observations were verified due to budget guard, probe-only mode, or upstream timeout ($0.00 wasted on unverified calls).\n\n## Verified Observations (Priced Per Fact via Telegraph)\n\n| ID | Intent | Status | Assessment | Miner | Cost (USDC) | Receipt / Cache |\n| --- | --- | --- | --- | --- | --- | --- |\n| obs-redsea-news | `NEWS_SEARCH_GENERAL` | `UPSTREAM_TIMEOUT` | **UNVERIFIED_UPSTREAM_GAP** | — | $0.0000 | UPSTREAM_TIMEOUT |\n\n### obs-redsea-news: Retrieve latest verified news reports on Red Sea commercial shipping disruptions and rerouting.\n- **Summary**: Telegraph request timed out after 42000ms\n\n## Quarantined Forecasts & Speculation ($0.00 Spent — Isolated From Verified Facts)\n\n- **[FORECAST · $0.00]** Spot container freight rates to Rotterdam could increase 40% if Red Sea diversions persist. — _Forward-looking projection or scenario separated from verified observations ($0.00 billed to Telegraph miners)._\n"
+}

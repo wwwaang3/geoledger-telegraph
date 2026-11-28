@@ -1,0 +1,519 @@
+{
+  "schemaVersion": "geoledger-brief-v1",
+  "mission": "Telegraph Season II · Mission 05 (Conflict Intelligence)",
+  "briefId": "GL-20261128-B396F0",
+  "title": "Reported-vs-Observed Macro Discrepancy Audit",
+  "corridor": "Sovereign Macro & Energy Shock Desk (United States)",
+  "generatedAt": "2026-11-28T02:38:52.842Z",
+  "mode": "live",
+  "assessment": {
+    "posture": "HIGH_DISCREPANCY_ALERT",
+    "escalationScore": 80,
+    "recommendedAction": "Reject unverified source claims: material discrepancy or fabricated intelligence caught against verified Telegraph miner measurements.",
+    "evidenceCompletenessPct": 100,
+    "counts": {
+      "totalObservations": 1,
+      "verifiedObservations": 1,
+      "corroborated": 0,
+      "confirmedEscalations": 0,
+      "discrepancies": 1,
+      "refuted": 0,
+      "disputed": 0,
+      "unverified": 0,
+      "partialMissingFields": 0,
+      "quarantinedForecasts": 1
+    },
+    "contradictions": [
+      "Numeric mismatch on \"obs-macro-discrepancy\": dossier claimed 1.2% vs Telegraph verified 4.1%."
+    ]
+  },
+  "paymentSummary": {
+    "rail": "escrow",
+    "budgetCapUsd": 0.03,
+    "totalCostUsd": 0.01,
+    "remainingBriefBudgetUsd": 0.02,
+    "sessionSpentTotalUsd": 0.01,
+    "paidCalls": 1,
+    "cacheHits": 0,
+    "cacheSavingsUsd": 0,
+    "forecastSpendUsd": 0,
+    "receiptHashes": [
+      "0xa0147cfa0043018bc379deef7047c1b7903d88a5678e08552774d77548f987f5"
+    ]
+  },
+  "observations": [
+    {
+      "id": "obs-macro-discrepancy",
+      "kind": "OBSERVATION",
+      "text": "Unverified telegram channel claims official United States unemployment rate plunged to 1.2% this quarter.",
+      "sourceTag": "unverified-telegram-wire",
+      "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+      "params": {
+        "country": "United States",
+        "indicator": "unemployment rate"
+      },
+      "query": "What is the latest official unemployment rate for the United States?",
+      "reportedValue": 1.2,
+      "reportedUnit": "%",
+      "reportedTolerance": 0.5,
+      "execution": {
+        "status": "VERIFIED_LIVE",
+        "source": "LIVE_TELEGRAPH_ESCROW",
+        "paid": true,
+        "cacheHit": false,
+        "costUsd": 0.01,
+        "latencyMs": 12932,
+        "minerId": "4433",
+        "minerName": "LiveCert — Sourced Answers for Agents",
+        "responseBody": {
+          "miner_id": "4433",
+          "miner_name": "LiveCert — Sourced Answers for Agents",
+          "endpoint": "/macro",
+          "result": {
+            "rate_pct": 4.1
+          },
+          "result_shape": "intent",
+          "format_version": 5,
+          "field_status": {
+            "rate_pct": "ok"
+          },
+          "input": {
+            "indicator": "unemployment rate",
+            "country": "United States"
+          },
+          "input_schema_version": 5,
+          "cost_usd": 0.01,
+          "duration_ms": 256,
+          "timestamp": "2026-11-28T02:38:46.913451784Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: input schema v5 mapped in code to GET /macro",
+          "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+          "intent_version": 2,
+          "signal_hash": "0x8f696afd22e70186d2d976a780ead6b994c1f431e5da93ebb8e27844ba81899c",
+          "payments": [
+            {
+              "miner": "livecert",
+              "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+              "amount_uusdc": 10000,
+              "receipt_hash": "0xa0147cfa0043018bc379deef7047c1b7903d88a5678e08552774d77548f987f5"
+            }
+          ],
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "livecert",
+              "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL"
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics).",
+                "name": "answer",
+                "path": "$.answer",
+                "type": "string",
+                "value": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics)."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:38:46.808Z",
+                "name": "checked_at",
+                "path": "$.checked_at",
+                "type": "date",
+                "value": "2026-11-28T02:38:46.808Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "0.95",
+                "name": "confidence",
+                "path": "$.confidence",
+                "type": "number",
+                "value": 0.95
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "monthly",
+                "name": "frequency",
+                "path": "$.indicators[0].frequency",
+                "type": "string",
+                "value": "monthly"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unemployment",
+                "name": "indicator",
+                "path": "$.indicators[0].indicator",
+                "type": "string",
+                "value": "unemployment"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-10",
+                "name": "period",
+                "path": "$.indicators[0].period",
+                "type": "string",
+                "value": "2026-10"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US",
+                "name": "region",
+                "path": "$.indicators[0].region",
+                "type": "string",
+                "value": "US"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "LNS14000000",
+                "name": "series",
+                "path": "$.indicators[0].series",
+                "type": "string",
+                "value": "LNS14000000"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US Bureau of Labor Statistics",
+                "name": "source",
+                "path": "$.indicators[0].source",
+                "type": "string",
+                "value": "US Bureau of Labor Statistics"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://data.bls.gov/timeseries/LNS14000000",
+                "name": "source_url",
+                "path": "$.indicators[0].source_url",
+                "type": "url",
+                "value": "https://data.bls.gov/timeseries/LNS14000000"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "%",
+                "name": "unit",
+                "path": "$.indicators[0].unit",
+                "type": "string",
+                "value": "%"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "4.1",
+                "name": "value",
+                "path": "$.indicators[0].value",
+                "type": "number",
+                "value": 4.1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unread",
+                "name": "endpoint_status",
+                "path": "$.licensing.endpoint_status",
+                "type": "string",
+                "value": "unread"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "/sources",
+                "name": "ledger",
+                "path": "$.licensing.ledger",
+                "type": "string",
+                "value": "/sources"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"European Central Bank data are available free of charge at https://www.ecb.europa.eu.\"]",
+                "name": "notices",
+                "path": "$.licensing.notices",
+                "type": "list",
+                "value": [
+                  "European Central Bank data are available free of charge at https://www.ecb.europa.eu."
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US Bureau of Labor Statistics",
+                "name": "source",
+                "path": "$.licensing.upstreams[0].source",
+                "type": "string",
+                "value": "US Bureau of Labor Statistics"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "licensed",
+                "name": "status",
+                "path": "$.licensing.upstreams[0].status",
+                "type": "string",
+                "value": "licensed"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "European Central Bank",
+                "name": "source",
+                "path": "$.licensing.upstreams[1].source",
+                "type": "string",
+                "value": "European Central Bank"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "conditional",
+                "name": "status",
+                "path": "$.licensing.upstreams[1].status",
+                "type": "string",
+                "value": "conditional"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Eurostat",
+                "name": "source",
+                "path": "$.licensing.upstreams[2].source",
+                "type": "string",
+                "value": "Eurostat"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unread",
+                "name": "status",
+                "path": "$.licensing.upstreams[2].status",
+                "type": "string",
+                "value": "unread"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Federal Reserve Bank of New York",
+                "name": "source",
+                "path": "$.licensing.upstreams[3].source",
+                "type": "string",
+                "value": "Federal Reserve Bank of New York"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "unread",
+                "name": "status",
+                "path": "$.licensing.upstreams[3].status",
+                "type": "string",
+                "value": "unread"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "World Bank",
+                "name": "source",
+                "path": "$.licensing.upstreams[4].source",
+                "type": "string",
+                "value": "World Bank"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "conditional",
+                "name": "status",
+                "path": "$.licensing.upstreams[4].status",
+                "type": "string",
+                "value": "conditional"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "4.1",
+                "name": "rate_pct",
+                "path": "$.rate_pct",
+                "type": "number",
+                "value": 4.1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics).",
+                "name": "reason",
+                "path": "$.reason",
+                "type": "string",
+                "value": "Unemployment rate in the US was 4.1% in October 2026 (US Bureau of Labor Statistics)."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:38:46.808Z",
+                "name": "answered_at",
+                "path": "$.receipt.answered_at",
+                "type": "date",
+                "value": "2026-11-28T02:38:46.808Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "miner-l3q8rjayi-wukong4.vercel.app",
+                "name": "deployment",
+                "path": "$.receipt.deployment",
+                "type": "string",
+                "value": "miner-l3q8rjayi-wukong4.vercel.app"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "true",
+                "name": "from_cache",
+                "path": "$.receipt.from_cache",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "baa654b2-87bf-45af-b668-d7fde4b749b1",
+                "name": "id",
+                "path": "$.receipt.id",
+                "type": "string",
+                "value": "baa654b2-87bf-45af-b668-d7fde4b749b1"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "GET",
+                "name": "method",
+                "path": "$.receipt.upstream[0].method",
+                "type": "string",
+                "value": "GET"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "67",
+                "name": "ms",
+                "path": "$.receipt.upstream[0].ms",
+                "type": "integer",
+                "value": 67
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-11-28T02:38:26.531Z",
+                "name": "started_at",
+                "path": "$.receipt.upstream[0].started_at",
+                "type": "date",
+                "value": "2026-11-28T02:38:26.531Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "200",
+                "name": "status",
+                "path": "$.receipt.upstream[0].status",
+                "type": "integer",
+                "value": 200
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000",
+                "name": "url",
+                "path": "$.receipt.upstream[0].url",
+                "type": "url",
+                "value": "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "US",
+                "name": "region",
+                "path": "$.region",
+                "type": "string",
+                "value": "US"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "reported",
+                "name": "verdict",
+                "path": "$.verdict",
+                "type": "string",
+                "value": "reported"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "https://www.ecb.europa.eu.",
+                "name": "url",
+                "path": "$.licensing.notices",
+                "type": "url",
+                "value": "https://www.ecb.europa.eu"
+              }
+            ],
+            "raw_sha256": "3519639dbde0c5903f20d2c75fc6b8ac8dcf377bd52b56f88342d6da7d4e73bc"
+          }
+        },
+        "payment": {
+          "protocol": "telegraph-escrow-epoch",
+          "rail": "escrow",
+          "receiptHash": "0xa0147cfa0043018bc379deef7047c1b7903d88a5678e08552774d77548f987f5",
+          "payer": "0xcb5be94b047cadbb50f1db54e5b7938be50d5e6a",
+          "miner": "6126",
+          "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+          "amountUnits": "10000",
+          "priceUsd": 0.01,
+          "epochId": 69,
+          "settlementMode": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795833532
+        },
+        "settlement": {
+          "header": null,
+          "onChain": null,
+          "txHash": null,
+          "receiptHash": "0xa0147cfa0043018bc379deef7047c1b7903d88a5678e08552774d77548f987f5",
+          "epochId": 69,
+          "explorerUrl": null
+        }
+      },
+      "evaluation": {
+        "assessment": "REPORTED_VS_OBSERVED_DISCREPANCY",
+        "severity": "high",
+        "discrepancy": {
+          "reported": 1.2,
+          "observed": 4.1,
+          "unit": "%",
+          "delta": 2.9,
+          "tolerance": 0.5
+        },
+        "missingFields": [],
+        "summary": "Discrepancy detected: dossier reported 1.2%, while Telegraph miner observed 4.1% (delta +2.9%, tolerance ±0.5%)."
+      }
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "fc-fed-hike",
+      "kind": "FORECAST",
+      "text": "The Federal Reserve will likely execute an emergency 75 bps rate hike next month if labor markets tighten further.",
+      "sourceTag": "rates-desk-speculation",
+      "quarantined": true,
+      "costUsd": 0,
+      "rationale": "Forward-looking projection or scenario separated from verified observations ($0.00 billed to Telegraph miners)."
+    }
+  ],
+  "digestSha256": "c99dd3e9e56a5cf2f19843034eec0730eb35b46fa637f59502b21642f0892614",
+  "markdown": "# GeoLedger Intelligence Brief — Reported-vs-Observed Macro Discrepancy Audit\n\n- **Brief ID**: `GL-20261128-B396F0`\n- **Corridor / Country**: Sovereign Macro & Energy Shock Desk (United States)\n- **Generated (UTC)**: 2026-11-28T02:38:52.842Z\n- **Execution Mode**: `live` (Payment Rail: `escrow`)\n- **Posture**: **HIGH_DISCREPANCY_ALERT** | **Escalation Score**: 80/100 | **Evidence Completeness**: 100%\n- **Priced Brief Accounting**: Actual Spend **$0.0100 USDC** | Cache Savings **$0.0000 USDC** (0 reused fact(s)) | Budget Cap **$0.0300 USDC**\n- **SHA-256 Digest**: `c99dd3e9e56a5cf2f19843034eec0730eb35b46fa637f59502b21642f0892614`\n\n> **Recommended Action**: Reject unverified source claims: material discrepancy or fabricated intelligence caught against verified Telegraph miner measurements.\n\n## Contradictions & Discrepancies (Preserved — Never Smoothed)\n- Numeric mismatch on \"obs-macro-discrepancy\": dossier claimed 1.2% vs Telegraph verified 4.1%.\n\n## Verified Observations (Priced Per Fact via Telegraph)\n\n| ID | Intent | Status | Assessment | Miner | Cost (USDC) | Receipt / Cache |\n| --- | --- | --- | --- | --- | --- | --- |\n| obs-macro-discrepancy | `MACRO_ECONOMIC_INDICATOR_GENERAL` | `VERIFIED_LIVE` | **REPORTED_VS_OBSERVED_DISCREPANCY** | LiveCert — Sourced Answers for Agents | $0.0100 | `0xa0147cfa0043...` |\n\n### obs-macro-discrepancy: Unverified telegram channel claims official United States unemployment rate plunged to 1.2% this quarter.\n- **Summary**: Discrepancy detected: dossier reported 1.2%, while Telegraph miner observed 4.1% (delta +2.9%, tolerance ±0.5%).\n- **Reported vs Observed**: Claimed `1.2%` vs Verified `4.1%` (delta `+2.9%`, tolerance `±0.5%`)\n\n## Quarantined Forecasts & Speculation ($0.00 Spent — Isolated From Verified Facts)\n\n- **[FORECAST · $0.00]** The Federal Reserve will likely execute an emergency 75 bps rate hike next month if labor markets tighten further. — _Forward-looking projection or scenario separated from verified observations ($0.00 billed to Telegraph miners)._\n"
+}

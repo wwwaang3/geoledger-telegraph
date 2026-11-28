@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "geoledger-brief-v1",
+  "mission": "Telegraph Season II · Mission 05 (Conflict Intelligence)",
+  "briefId": "GL-20261128-A0D97A",
+  "title": "Failure Mode 1: Pre-Flight Budget Cap Refusal ($0.00 Spent)",
+  "corridor": "Budget Guardrail Verification",
+  "generatedAt": "2026-11-28T02:39:35.322Z",
+  "mode": "live",
+  "assessment": {
+    "posture": "INSUFFICIENT_EVIDENCE",
+    "escalationScore": null,
+    "recommendedAction": "Hold decision: zero observations were verified due to budget guard, probe-only mode, or upstream timeout ($0.00 wasted on unverified calls).",
+    "evidenceCompletenessPct": 0,
+    "counts": {
+      "totalObservations": 1,
+      "verifiedObservations": 0,
+      "corroborated": 0,
+      "confirmedEscalations": 0,
+      "discrepancies": 0,
+      "refuted": 0,
+      "disputed": 0,
+      "unverified": 1,
+      "partialMissingFields": 0,
+      "quarantinedForecasts": 0
+    },
+    "contradictions": []
+  },
+  "paymentSummary": {
+    "rail": "escrow",
+    "budgetCapUsd": 0.005,
+    "totalCostUsd": 0,
+    "remainingBriefBudgetUsd": 0.005,
+    "sessionSpentTotalUsd": 0,
+    "paidCalls": 0,
+    "cacheHits": 0,
+    "cacheSavingsUsd": 0,
+    "forecastSpendUsd": 0,
+    "receiptHashes": []
+  },
+  "observations": [
+    {
+      "id": "obs-budget-blocked",
+      "kind": "OBSERVATION",
+      "text": "Verify whether commercial shipping traffic through the Suez Canal fell year-over-year in 2024.",
+      "sourceTag": "budget-guard-test",
+      "intent": "FACT_CHECK_GENERAL",
+      "params": null,
+      "query": "Fact check: Commercial shipping transits through the Suez Canal fell significantly in 2024.",
+      "reportedValue": null,
+      "reportedUnit": null,
+      "reportedTolerance": null,
+      "execution": {
+        "status": "BLOCKED_BY_BUDGET_GUARD",
+        "source": "PREFLIGHT_GUARD",
+        "paid": false,
+        "cacheHit": false,
+        "costUsd": 0,
+        "latencyMs": 0,
+        "minerId": null,
+        "minerName": null,
+        "error": "Budget guard blocked call before execution: remaining cap $0.0050 USDC < required $0.0100 USDC ($0.00 spent).",
+        "responseBody": null,
+        "payment": null,
+        "settlement": null
+      },
+      "evaluation": {
+        "assessment": "UNVERIFIED_BUDGET_CAP",
+        "severity": "info",
+        "discrepancy": null,
+        "missingFields": [],
+        "summary": "Budget guard blocked call before execution: remaining cap $0.0050 USDC < required $0.0100 USDC ($0.00 spent)."
+      }
+    }
+  ],
+  "forecasts": [],
+  "digestSha256": "989a7f5881c4338310ab49170c15ed466c26bba943499bbae778b3d16f025ce6",
+  "markdown": "# GeoLedger Intelligence Brief — Failure Mode 1: Pre-Flight Budget Cap Refusal ($0.00 Spent)\n\n- **Brief ID**: `GL-20261128-A0D97A`\n- **Corridor / Country**: Budget Guardrail Verification\n- **Generated (UTC)**: 2026-11-28T02:39:35.322Z\n- **Execution Mode**: `live` (Payment Rail: `escrow`)\n- **Posture**: **INSUFFICIENT_EVIDENCE** | **Escalation Score**: WITHHELD (transparent uncertainty) | **Evidence Completeness**: 0%\n- **Priced Brief Accounting**: Actual Spend **$0.0000 USDC** | Cache Savings **$0.0000 USDC** (0 reused fact(s)) | Budget Cap **$0.0050 USDC**\n- **SHA-256 Digest**: `989a7f5881c4338310ab49170c15ed466c26bba943499bbae778b3d16f025ce6`\n\n> **Recommended Action**: Hold decision: zero observations were verified due to budget guard, probe-only mode, or upstream timeout ($0.00 wasted on unverified calls).\n\n## Verified Observations (Priced Per Fact via Telegraph)\n\n| ID | Intent | Status | Assessment | Miner | Cost (USDC) | Receipt / Cache |\n| --- | --- | --- | --- | --- | --- | --- |\n| obs-budget-blocked | `FACT_CHECK_GENERAL` | `BLOCKED_BY_BUDGET_GUARD` | **UNVERIFIED_BUDGET_CAP** | — | $0.0000 | BLOCKED_BY_BUDGET_GUARD |\n\n### obs-budget-blocked: Verify whether commercial shipping traffic through the Suez Canal fell year-over-year in 2024.\n- **Summary**: Budget guard blocked call before execution: remaining cap $0.0050 USDC < required $0.0100 USDC ($0.00 spent).\n\n## Quarantined Forecasts & Speculation ($0.00 Spent — Isolated From Verified Facts)\n\n_None submitted in this dossier._\n"
+}
