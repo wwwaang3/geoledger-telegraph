@@ -1,0 +1,70 @@
+{
+  "fetchedAt": "2026-11-28T02:39:53.088Z",
+  "nodeUrl": "https://devnode.telegraphprotocol.com",
+  "totalIntents": 136,
+  "highlighted": [
+    {
+      "intent": "FACT_CHECK_GENERAL",
+      "miners": 21,
+      "intentClass": "judgment",
+      "lifecycleState": "active",
+      "status": "active"
+    },
+    {
+      "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+      "miners": 31,
+      "intentClass": "judgment",
+      "lifecycleState": "active",
+      "status": "active"
+    },
+    {
+      "intent": "WEATHER_CHECK_TEMPERATURE",
+      "miners": 35,
+      "intentClass": "deterministic",
+      "lifecycleState": "active",
+      "status": "active"
+    },
+    {
+      "intent": "NEWS_SEARCH_GENERAL",
+      "miners": 22,
+      "intentClass": "judgment",
+      "lifecycleState": "active",
+      "status": "active"
+    },
+    {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miners": 32,
+      "intentClass": "judgment",
+      "lifecycleState": "active",
+      "status": "active"
+    },
+    {
+      "intent": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+      "miners": 19,
+      "intentClass": "judgment",
+      "lifecycleState": "active",
+      "status": "active"
+    },
+    {
+      "intent": "WEB_SEARCH_GENERAL",
+      "miners": 30,
+      "intentClass": "judgment",
+      "lifecycleState": "active",
+      "status": "active"
+    }
+  ],
+  "probe402": {
+    "status": 402,
+    "latencyMs": 624,
+    "x402Required": true,
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/ask",
+    "x402Version": 2,
+    "resourceDescription": "Payment required for LLM-routed inference.",
+    "quoteUsd": 0.01,
+    "quoteUnits": "10000",
+    "network": "eip155:84532",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "payTo": "0xC0A3FB6d3F1f4B54617d29ffbdA4663Af5F96e2e",
+    "acceptsCount": 3
+  }
+}
