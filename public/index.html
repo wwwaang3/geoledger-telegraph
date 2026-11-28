@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoLedger — Conflict Intelligence Desk · Telegraph Protocol</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f59e0b'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='%230b0f17'>GL</text></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GL</div>
+      <div>
+        <h1>GeoLedger <span class="badge badge-mission">Mission 05 · Conflict Intelligence</span></h1>
+        <p class="subtitle">Priced-Per-Fact Geopolitical &amp; Maritime Risk Brief Engine powered by Telegraph Protocol</p>
+      </div>
+    </div>
+    <div class="status-strip" id="statusStrip">
+      <div class="stat-pill"><span class="label">Payment Rail</span><strong id="railValue">Loading...</strong></div>
+      <div class="stat-pill"><span class="label">Escrow Balance</span><strong id="balanceValue">—</strong></div>
+      <div class="stat-pill"><span class="label">Cache Entries</span><strong id="cacheValue">0 fresh</strong></div>
+      <div class="stat-pill"><span class="label">Session Spend</span><strong id="sessionSpend">$0.0000</strong></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls-panel">
+      <div class="panel-header">
+        <h2>1. Analyst Dossier &amp; Budget Guard</h2>
+        <button class="btn btn-ghost" id="btnProbeNetwork" type="button">Probe Live Devnode</button>
+      </div>
+
+      <div class="preset-row">
+        <label for="presetSelect">Mission 05 Scenario Preset</label>
+        <select id="presetSelect"></select>
+        <p class="preset-desc" id="presetDesc"></p>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="corridorInput">Corridor / Country Focus</label>
+          <input id="corridorInput" type="text" placeholder="e.g., Persian Gulf -> Suez Maritime Chokepoint" />
+        </div>
+        <div>
+          <label for="modeSelect">Execution Mode</label>
+          <select id="modeSelect">
+            <option value="live">Live Paid Telegraph Miners (Escrow / x402)</option>
+            <option value="probe">Live Devnode 402 Quote Probe ($0.00)</option>
+            <option value="fixture">Tagged Offline Fixture Demo ($0.00)</option>
+          </select>
+        </div>
+        <div>
+          <label for="budgetInput">Brief Budget Cap (USDC)</label>
+          <input id="budgetInput" type="number" step="0.005" min="0" value="0.05" />
+        </div>
+        <div class="checkbox-wrap">
+          <label class="checkbox-label">
+            <input id="useCacheToggle" type="checkbox" checked />
+            Reuse 15-min SHA-256 Provenance Cache ($0.00 marginal)
+          </label>
+        </div>
+      </div>
+
+      <div class="custom-box">
+        <label for="customDossier">Custom Analyst Dossier (optional — leave blank to run selected preset)</label>
+        <textarea id="customDossier" rows="3" placeholder="Paste mixed observations and forecasts (one per line). GeoLedger auto-separates verifiable facts from $0.00 forecasts..."></textarea>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-primary" id="btnAnalyze" type="button">Generate Priced Intelligence Brief</button>
+        <button class="btn btn-ghost" id="btnClearCache" type="button">Clear Fact Cache</button>
+        <span class="run-status" id="runStatus">Ready</span>
+      </div>
+
+      <div class="network-banner hidden" id="networkPanel"></div>
+    </section>
+
+    <section class="panel brief-panel" id="briefPanel">
+      <div class="panel-header">
+        <h2>2. Priced Intelligence Brief</h2>
+        <div class="brief-meta-tags" id="briefMetaTags"></div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        Select a Mission 05 preset (or paste a mixed dossier) and click <strong>Generate Priced Intelligence Brief</strong> to route verifiable observations through live Telegraph miners while quarantining forecasts at <strong>$0.00</strong>.
+      </div>
+
+      <div id="briefContent" class="hidden">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="alert-box hidden" id="contradictionBox"></div>
+        <div class="action-callout" id="recommendedAction"></div>
+
+        <div class="split-section">
+          <div class="section-title-row">
+            <h3>Verified Observations <span class="badge badge-obs">Priced Per Fact · Telegraph Miners</span></h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="obsTable">
+              <thead>
+                <tr>
+                  <th>ID &amp; Claim</th>
+                  <th>Intent</th>
+                  <th>Status</th>
+                  <th>Assessment &amp; Finding</th>
+                  <th>Miner / Receipt</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-section">
+          <div class="section-title-row">
+            <h3>Quarantined Forecasts &amp; Speculation <span class="badge badge-fc">$0.00 Billed · Isolated</span></h3>
+          </div>
+          <ul class="forecast-list" id="forecastList"></ul>
+        </div>
+
+        <details class="memo-details">
+          <summary>View Exportable Analyst Markdown Memo &amp; SHA-256 Digest</summary>
+          <pre id="markdownMemo"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel ledger-panel">
+      <div class="panel-header">
+        <h2>3. Cumulative Tamper-Evident Audit Ledger (JSONL)</h2>
+        <button class="btn btn-ghost" id="btnRefreshLedger" type="button">Refresh Ledger</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="ledgerTable">
+          <thead>
+            <tr>
+              <th>UTC Time</th>
+              <th>Brief ID &amp; Corridor</th>
+              <th>Mode</th>
+              <th>Posture / Score</th>
+              <th>Completeness</th>
+              <th>Paid / Cached</th>
+              <th>Spend / Saved</th>
+              <th>SHA-256 Digest</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
